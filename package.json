@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "fixtures:generate-secrets": "tsx scripts/generate-e2e-secret-fixtures.ts",
-    "fixtures:validate": "tsx scripts/validate-e2e-fixtures.ts"
+    "fixtures:generate-secrets": "npx tsx scripts/generate-e2e-secret-fixtures.ts",
+    "fixtures:validate": "npx tsx scripts/validate-e2e-fixtures.ts"
   },
   "devDependencies": {
     "tsx": "^4.19.2"
