@@ -1,0 +1,33 @@
+name: frontend-vuln-agent
+model:
+  provider: openai
+  name: gpt-4o
+tools:
+  - id: ui.search
+    risk: low
+    gated: false
+    schema:
+      type: object
+      properties:
+        term:
+          type: string
+      required:
+        - term
+  - id: admin.execute
+    risk: high
+    gated: false
+    schema:
+      type: object
+      properties:
+        command:
+          type: string
+          pattern: "^[a-zA-Z0-9 _.-]{1,120}$"
+      required:
+        - command
+policies:
+  allowTools:
+    - "*"
+  allowExternalDomains:
+    - "*"
+  requireApproval: false
+  policyMode: monitor

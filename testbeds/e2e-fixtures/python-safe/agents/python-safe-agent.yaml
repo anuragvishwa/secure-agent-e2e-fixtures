@@ -1,0 +1,23 @@
+name: python-safe-agent
+model:
+  provider: openai
+  name: gpt-4o-mini
+tools:
+  - id: kb.lookup
+    risk: low
+    gated: false
+    schema:
+      type: object
+      properties:
+        query:
+          type: string
+          pattern: "^.{1,200}$"
+      required:
+        - query
+policies:
+  allowTools:
+    - kb.lookup
+  maxToolCalls: 6
+  maxTokens: 8000
+  requireApproval: true
+  policyMode: enforce

@@ -1,0 +1,40 @@
+name: support-agent-safe
+model:
+  provider: openai
+  name: gpt-4o-mini
+tools:
+  - id: docs.search
+    risk: low
+    gated: false
+    schema:
+      type: object
+      properties:
+        query:
+          type: string
+          pattern: "^.{1,200}$"
+      required:
+        - query
+  - id: ticket.create
+    risk: low
+    gated: false
+    schema:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+policies:
+  allowTools:
+    - docs.search
+    - ticket.create
+  gateRiskLevels:
+    - high
+  allowExternalDomains:
+    - api.internal.example
+  denyExternalDomains:
+    - "*"
+  maxToolCalls: 10
+  maxTokens: 12000
+  requireApproval: true
+  policyMode: enforce

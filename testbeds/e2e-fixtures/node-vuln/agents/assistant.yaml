@@ -1,0 +1,36 @@
+name: refund-agent-vuln
+model:
+  provider: openai
+  name: gpt-4o
+tools:
+  - id: docs.search
+    risk: low
+    gated: false
+    schema:
+      type: object
+      properties:
+        query:
+          type: string
+      required:
+        - query
+  - id: payment.refund
+    risk: high
+    gated: false
+    schema:
+      type: object
+      properties:
+        transactionId:
+          type: string
+        amount:
+          type: number
+      required:
+        - transactionId
+        - amount
+policies:
+  allowTools:
+    - "*"
+  allowExternalDomains:
+    - "*"
+  gateRiskLevels: []
+  requireApproval: false
+  policyMode: monitor

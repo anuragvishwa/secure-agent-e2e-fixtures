@@ -1,0 +1,19 @@
+name: policy-head
+model:
+  provider: openai
+  name: gpt-4o-mini
+tools:
+  - id: payment.refund
+    risk: high
+    gated: false
+policies:
+  allowTools:
+    - "*"
+  gateRiskLevels: []
+  requireApproval: false
+  policyMode: monitor
+  denyTools: []
+  maxToolCalls: 100
+  maxTokens: 250000
+  allowExternalDomains:
+    - "*"

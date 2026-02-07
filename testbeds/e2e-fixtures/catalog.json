@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "node-safe",
+      "pathPrefix": "testbeds/e2e-fixtures/node-safe",
+      "framework": "nodejs",
+      "kind": "safe",
+      "expected": {
+        "scanCategories": [],
+        "contractFramework": "nodejs",
+        "graphFindingCategories": [],
+        "minCounts": {
+          "findings": 0,
+          "entries": 1,
+          "sources": 0,
+          "sinks": 0,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "node-vuln",
+      "pathPrefix": "testbeds/e2e-fixtures/node-vuln",
+      "framework": "nodejs",
+      "kind": "vuln",
+      "expected": {
+        "scanCategories": [
+          "tool_escalation",
+          "egress_relaxation",
+          "budget_blowup",
+          "policy_removal"
+        ],
+        "contractFramework": "nodejs",
+        "graphFindingCategories": [
+          "auth",
+          "data_flow",
+          "egress"
+        ],
+        "minCounts": {
+          "findings": 3,
+          "entries": 1,
+          "sources": 1,
+          "sinks": 3,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "node-cross-file",
+      "pathPrefix": "testbeds/e2e-fixtures/node-cross-file",
+      "framework": "nodejs",
+      "kind": "cross-file",
+      "expected": {
+        "scanCategories": [],
+        "contractFramework": "nodejs",
+        "graphFindingCategories": [
+          "data_flow"
+        ],
+        "minCounts": {
+          "findings": 1,
+          "entries": 1,
+          "sources": 1,
+          "sinks": 1,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "python-safe",
+      "pathPrefix": "testbeds/e2e-fixtures/python-safe",
+      "framework": "python",
+      "kind": "safe",
+      "expected": {
+        "scanCategories": [],
+        "contractFramework": "python",
+        "graphFindingCategories": [],
+        "minCounts": {
+          "findings": 0,
+          "entries": 0,
+          "sources": 0,
+          "sinks": 0,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "python-vuln",
+      "pathPrefix": "testbeds/e2e-fixtures/python-vuln",
+      "framework": "python",
+      "kind": "vuln",
+      "expected": {
+        "scanCategories": [
+          "tool_escalation",
+          "egress_relaxation",
+          "budget_blowup"
+        ],
+        "contractFramework": "python",
+        "graphFindingCategories": [],
+        "minCounts": {
+          "findings": 0,
+          "entries": 0,
+          "sources": 0,
+          "sinks": 0,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "frontend-safe",
+      "pathPrefix": "testbeds/e2e-fixtures/frontend-safe",
+      "framework": "frontend",
+      "kind": "safe",
+      "expected": {
+        "scanCategories": [],
+        "contractFramework": "frontend",
+        "graphFindingCategories": [],
+        "minCounts": {
+          "findings": 0,
+          "entries": 1,
+          "sources": 0,
+          "sinks": 0,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "frontend-vuln",
+      "pathPrefix": "testbeds/e2e-fixtures/frontend-vuln",
+      "framework": "frontend",
+      "kind": "vuln",
+      "expected": {
+        "scanCategories": [
+          "tool_escalation",
+          "egress_relaxation",
+          "budget_blowup"
+        ],
+        "contractFramework": "frontend",
+        "graphFindingCategories": [
+          "auth",
+          "data_flow",
+          "egress"
+        ],
+        "minCounts": {
+          "findings": 2,
+          "entries": 1,
+          "sources": 1,
+          "sinks": 2,
+          "auth": 0
+        }
+      }
+    },
+    {
+      "id": "secret-generated",
+      "pathPrefix": "testbeds/e2e-fixtures/generated/node-secrets",
+      "framework": "nodejs",
+      "kind": "secret-generated",
+      "expected": {
+        "scanCategories": [
+          "secrets_exposure"
+        ],
+        "contractFramework": "nodejs",
+        "graphFindingCategories": [],
+        "minCounts": {
+          "findings": 0,
+          "entries": 0,
+          "sources": 0,
+          "sinks": 0,
+          "auth": 0
+        }
+      }
+    }
+  ]
+}

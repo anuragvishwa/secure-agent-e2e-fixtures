@@ -1,0 +1,10 @@
+{
+  "name": "node-vuln-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "express": "^4.19.2",
+    "fastify": "^4.28.1",
+    "next-auth": "^5.0.0"
+  }
+}

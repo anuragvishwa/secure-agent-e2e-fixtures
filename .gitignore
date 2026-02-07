@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.tmp/
+.DS_Store
+
+# Generated secret fixtures
+testbeds/e2e-fixtures/generated/*
+!testbeds/e2e-fixtures/generated/.gitkeep
